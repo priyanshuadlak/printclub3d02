@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Details - The Print Club 3D</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body class="model-detail-page-body">
+
+  <!-- CINEMATIC BACKGROUND -->
+  <div class="cinema-background"></div>
+
+  <!-- SITE HEADER / NAVBAR (Exact Match to Front Page) -->
+  <header class="site-header">
+    <a href="index.html" class="brand-section">
+      <div class="soap-emblem">SOAP</div>
+      <div class="brand-title"><span class="brand-the">the</span><span class="brand-print">print</span><span
+          class="brand-club">club</span><span class="brand-3d">3D</span></div>
+    </a>
+
+    <ul class="nav-menu">
+      <li><a href="index.html#studio">Instant Quote Studio</a></li>
+      <li><a href="index.html#vault" class="active">Model Vault</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#how-it-works">How It Works</a></li>
+      <li><a href="index.html#about">About</a></li>
+    </ul>
+
+    <!-- Quick action icons matching front page: Wishlist, Cart, Orders, Profile, Drawer Burger -->
+    <div class="nav-action-icons">
+      <!-- 1. Wishlist -->
+      <a href="wishlist.html" class="nav-icon-btn" title="Wishlist">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span class="nav-icon-badge" id="navWishlistBadge">3</span>
+      </a>
+
+      <!-- 2. Cart / Bag -->
+      <a href="cart.html" class="nav-icon-btn" title="Shopping Cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="nav-icon-badge" id="navCartBadge">0</span>
+      </a>
+
+      <!-- 3. Orders / Receipt -->
+      <a href="orders.html" class="nav-icon-btn" title="My Orders">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+      </a>
+
+      <!-- 4. Profile / User -->
+      <button class="nav-icon-btn" title="Profile / Sign In" onclick="openSignInModal()">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+
+      <!-- 5. Hamburger Menu for Sidebar -->
+      <button class="nav-icon-btn burger-menu-btn" title="Open Navigation Menu" onclick="toggleSidebarMenu(true)">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN DEDICATED MODEL DETAIL CONTAINER -->
+  <main class="model-detail-main">
+    <div class="model-detail-wrapper">
+
+      <!-- Breadcrumbs Navigation -->
+      <nav class="detail-breadcrumbs-bar">
+        <a href="index.html#vault" class="detail-back-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Back to Vault</span>
+        </a>
+        <span class="detail-bc-sep">/</span>
+        <span class="detail-bc-pill" id="pageBreadcrumbCategory">Functional</span>
+        <span class="detail-bc-sep">/</span>
+        <span class="detail-bc-current" id="pageBreadcrumbTitle">SolderMate</span>
+      </nav>
+
+      <!-- Hero Two-Column Layout (MakerWorld Layout + Print Club Pink Theme) -->
+      <div class="detail-hero-layout">
+
+        <!-- Left Column: Gallery / Interactive 3D Viewer & Thumbnails -->
+        <div class="detail-media-column">
+
+          <!-- View Mode Switch: Photos vs 3D Viewer -->
+          <div class="detail-mode-switch">
+            <button class="detail-mode-tab active" id="btnModePhotos" onclick="switchDetailMediaMode('photos')">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span>Photos Gallery</span>
+            </button>
+            <button class="detail-mode-tab" id="btnMode3D" onclick="switchDetailMediaMode('3d')">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+              <span>Interactive 3D Viewer</span>
+            </button>
+          </div>
+
+          <!-- Main Viewport Box -->
+          <div class="detail-viewport-box">
+            <!-- Photo Mode -->
+            <div id="detailPhotoContainer" class="detail-photo-viewport">
+              <img id="detailMainImage" src="assets/images/makerworld_detail1.png" alt="Model Preview">
+            </div>
+
+            <!-- 3D Viewer Mode -->
+            <div id="detail3DContainer" class="detail-3d-viewport" style="display: none;">
+              <div id="detail3DCanvasWrapper" class="detail-3d-canvas-wrap"></div>
+              <div class="detail-3d-hint-bar">
+                <span>Click & Drag to Rotate</span>
+                <span>•</span>
+                <span>Scroll to Zoom</span>
+                <span>•</span>
+                <span>Right-click to Pan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thumbnails Row -->
+          <div class="detail-thumbs-carousel" id="detailThumbnailsRow">
+            <!-- Populated dynamically -->
+          </div>
+
+        </div>
+
+        <!-- Right Column: Meta Info, Creator Card, Pink Action Buttons -->
+        <div class="detail-info-column">
+
+          <div class="detail-header-row">
+            <h1 class="detail-model-title" id="pageModelTitle">SolderMate - Fully 3D Printed Desk Soldering Companion</h1>
+          </div>
+
+          <!-- Rating -->
+          <div class="detail-rating-strip">
+            <div class="detail-stars">★★★★★</div>
+            <span class="detail-reviews-badge" id="pageReviewsCount">14 reviews</span>
+          </div>
+
+          <!-- Creator Card -->
+          <div class="detail-creator-card">
+            <div class="detail-creator-avatar" id="pageCreatorAvatar">L</div>
+            <div class="detail-creator-meta">
+              <div class="detail-creator-name" id="pageCreatorName">Leonic</div>
+              <div class="detail-creator-handle" id="pageCreatorHandle">@leonic_4855504</div>
+            </div>
+            <button class="btn-detail-follow" onclick="showToast('Followed creator!')">Follow</button>
+          </div>
+
+          <!-- Description -->
+          <p class="detail-model-description" id="pageModelDesc">
+            Universal desk soldering vise for PCBs & wires. 100% 3D printed, support-free, and fully hardware-free mechanism.
+          </p>
+
+          <!-- Primary Actions (Print Club Pink Accent - Clean Text, NO Emojis) -->
+          <div class="detail-action-buttons">
+            <button class="btn-download-primary" id="btnPageDownloadDirect" onclick="triggerPageDirectDownload()">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download</span>
+            </button>
+
+            <button class="btn-slicer-quote" onclick="openInStudioSlicer()">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              <span>Open in Studio Slicer & Instant Quote</span>
+            </button>
+          </div>
+
+          <!-- Social Engagement Strip -->
+          <div class="detail-social-row">
+            <button class="detail-social-btn" onclick="togglePageLike(this)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span>Like</span>
+            </button>
+            <button class="detail-social-btn" onclick="togglePageBookmark(this)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>Save</span>
+            </button>
+            <button class="detail-social-btn" onclick="sharePageModel()">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>Share</span>
+            </button>
+          </div>
+
+          <!-- Stats Counters -->
+          <div class="detail-stats-bar">
+            <span id="pageStatLikes">Likes: 871</span>
+            <span class="detail-stat-dot">•</span>
+            <span id="pageStatDownloads">Downloads: 2,292</span>
+            <span class="detail-stat-dot">•</span>
+            <span id="pageStatComments">Comments: 62</span>
+            <span class="detail-stat-dot">•</span>
+            <span id="pageStatViews">Views: 12k</span>
+            <span class="detail-update-text" id="pageUpdateDate">Updated Nov 14, 2026</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom Tabs Section (Files, Details, Comments) -->
+      <div class="detail-tabs-section">
+        <div class="detail-tab-nav">
+          <button class="detail-nav-tab active" onclick="switchDetailTab('files')">
+            <span>Files</span>
+            <span class="detail-tab-badge" id="pageFilesCountBadge">3</span>
+          </button>
+          <button class="detail-nav-tab" onclick="switchDetailTab('details')">
+            <span>Details & Print Guide</span>
+          </button>
+          <button class="detail-nav-tab" onclick="switchDetailTab('comments')">
+            <span>Makes & Comments</span>
+          </button>
+        </div>
+
+        <!-- Files Panel -->
+        <div class="detail-tab-pane" id="paneFiles">
+          <div class="detail-pane-header">
+            <h3>Model files</h3>
+            <button class="btn-all-files-action" onclick="triggerPageDirectDownload()">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>All Model Files</span>
+            </button>
+          </div>
+
+          <div class="detail-files-list" id="pageFilesListContainer">
+            <!-- Populated dynamically via JS: NO EasyPrint button, NO emojis in Download -->
+          </div>
+        </div>
+
+        <!-- Details & Guide Panel -->
+        <div class="detail-tab-pane" id="paneDetails" style="display: none;">
+          <div class="detail-guide-box" id="pageDetailsGuideContent">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Comments Panel -->
+        <div class="detail-tab-pane" id="paneComments" style="display: none;">
+          <div class="detail-comments-grid" id="pageCommentsContent">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast-msg">Notification</div>
+
+  <!-- SIDEBAR NAVIGATION DRAWER (Exact Match to Front Page) -->
+  <div class="sidebar-drawer-overlay" id="sidebarDrawerOverlay" onclick="toggleSidebarMenu(false)"></div>
+  <aside class="sidebar-drawer-panel" id="sidebarDrawerPanel">
+    <div class="sidebar-top-bar">
+      <div class="sidebar-brand-lockup">
+        <span class="sidebar-brand-3d">3D</span>
+        <span class="sidebar-heading-text">NAVIGATION</span>
+      </div>
+      <button class="sidebar-close-btn" onclick="toggleSidebarMenu(false)" title="Close Sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sidebar-bullseye-divider">
+      <div class="sidebar-bullseye-ring">
+        <div class="sidebar-bullseye-dot"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav-links">
+      <a href="index.html#studio" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </div>
+        <span class="sidebar-item-label">HOME</span>
+      </a>
+
+      <a href="index.html#vault" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"></path><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+        </div>
+        <span class="sidebar-item-label">SHOP ALL</span>
+      </a>
+
+      <a href="index.html#studio" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        </div>
+        <span class="sidebar-item-label">CUSTOM 3D PRINT</span>
+      </a>
+
+      <a href="wishlist.html" class="sidebar-nav-item">
+        <div class="sidebar-item-icon wishlist-heart-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </div>
+        <span class="sidebar-item-label">WISHLIST</span>
+      </a>
+
+      <a href="cart.html" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        </div>
+        <span class="sidebar-item-label">CART</span>
+        <span class="sidebar-item-counter" id="sidebarCartCount">0</span>
+      </a>
+
+      <a href="orders.html" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        </div>
+        <span class="sidebar-item-label">MY ORDERS</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom-action">
+      <button class="sidebar-sign-in-btn" onclick="openSignInModal()">SIGN IN</button>
+    </div>
+  </aside>
+
+  <!-- SIGN IN MODAL -->
+  <div class="modal-backdrop" id="signInModalBackdrop" onclick="closeSignInModal()">
+    <div class="glass-inner-card auth-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeSignInModal()">✕</button>
+      <div class="soap-emblem" style="display:inline-block; margin-bottom:12px;">SOAP</div>
+      <h3 class="auth-modal-title">Sign In to PrintClub</h3>
+      <p class="auth-modal-sub">Access your saved CAD configurations, order tracker & slicing history.</p>
+      <input type="email" class="auth-text-input" placeholder="name@domain.com" id="authEmailInput">
+      <input type="password" class="auth-text-input" placeholder="Password" id="authPassInput">
+      <button class="btn-order-exact" style="margin-top:14px;" onclick="simulateSignIn()">Continue to Farm</button>
+    </div>
+  </div>
+
+  <script src="model-detail.js"></script>
+  <script>
+    function toggleSidebarMenu(show) {
+      const panel = document.getElementById('sidebarDrawerPanel');
+      const overlay = document.getElementById('sidebarDrawerOverlay');
+      if (!panel || !overlay) return;
+      if (show) {
+        panel.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      } else {
+        panel.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+    function openSignInModal() {
+      toggleSidebarMenu(false);
+      const modal = document.getElementById('signInModalBackdrop');
+      if (modal) modal.classList.add('active');
+    }
+    function closeSignInModal() {
+      const modal = document.getElementById('signInModalBackdrop');
+      if (modal) modal.classList.remove('active');
+    }
+    function simulateSignIn() {
+      const email = document.getElementById('authEmailInput')?.value;
+      if (!email) { showToast('Please enter your email'); return; }
+      showToast('Signed in as ' + email);
+      closeSignInModal();
+    }
+  </script>
+</body>
+
+</html>

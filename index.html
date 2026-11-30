@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>theprintclub3D</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+
+<body>
+
+  <!-- TWO GOOD CO FLOATING HOVER CURSOR -->
+  <div id="cursor"></div>
+
+  <!-- EXACT CINEMATIC BACKGROUND -->
+  <div class="cinema-background"></div>
+
+  <!-- NOZZLE PRELOADER -->
+  <!-- <div id="preloader">
+    <div class="preloader-card">
+      <div
+        style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1.5px; color: var(--soap-pink); margin-bottom: 4px;">
+        THEPRINTCLUB3D
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted);">Calibrating Print Bed & Gantry...</div>
+
+      <div class="gantry-box">
+        <div class="gantry-rail-line"></div>
+        <div class="extruder-nozzle-unit" id="nozzleHead">
+          <div class="extruder-cube"></div>
+          <div class="nozzle-tip"></div>
+        </div>
+        <div class="bed-plate-bar">
+          <div class="bed-printed-fill" id="printedLayer"></div>
+        </div>
+      </div>
+      <div style="font-size: 10px; font-family: 'JetBrains Mono', monospace; color: #64748b;">M104 S220 ; BAMBU LAB
+        HIGH-SPEED PROFILE</div>
+    </div>
+  </div> -->
+
+  <!-- HEADER / NAVBAR (Exact Match to Mockup with Blur, Extra Padding, and Cart Icon) -->
+  <header class="site-header">
+    <a href="index.html" class="brand-section">
+      <div class="soap-emblem">SOAP</div>
+      <div class="brand-title"><span class="brand-the">the</span><span class="brand-print">print</span><span
+          class="brand-club">club</span><span class="brand-3d">3D</span></div>
+    </a>
+
+    <ul class="nav-menu">
+      <li><a href="#studio" class="active">Instant Quote Studio</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+
+    <!-- Quick action icons: Cart & Drawer Burger (Wishlist, Orders, Profile commented out for now) -->
+    <div class="nav-action-icons">
+      <!-- 1. Wishlist
+      <a href="wishlist.html" class="nav-icon-btn" title="Wishlist">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+          </path>
+        </svg>
+        <span class="nav-icon-badge" id="navWishlistBadge">3</span>
+      </a>
+      -->
+
+      <!-- 2. Cart / Bag -->
+      <a href="cart.html" class="nav-icon-btn" title="Shopping Cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="nav-icon-badge" id="navCartBadge">0</span>
+      </a>
+
+      <!-- 3. Orders / Receipt
+      <a href="orders.html" class="nav-icon-btn" title="My Orders">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+      </a>
+      -->
+
+      <!-- 4. Profile / User
+      <button class="nav-icon-btn" title="Profile / Sign In" onclick="openSignInModal()">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+      -->
+
+      <!-- 5. Hamburger Menu for Sidebar -->
+      <button class="nav-icon-btn burger-menu-btn" title="Open Navigation Menu" onclick="toggleSidebarMenu(true)">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SCROLLABLE CONTAINER FOR LOCOMOTIVE SCROLL -->
+  <div id="main" data-scroll-container>
+
+    <!-- TWO GOOD CO HERO SECTION (EXACT TYPOGRAPHY & INTERACTIVE VIDEO) -->
+    <section id="page1" class="tg-hero-section">
+      <!-- Top-Right Corner Thin Rule Statement (Clean Aligned Vertical Stack) -->
+      <div class="tg-hero-corner-rule">
+        <div class="tg-rule-row">
+          <span class="tg-rule-key">THE 1ST RULE OF 3D PRINTING: YOU WILL JOIN THEPRINTCLUB3D.</span>
+          <!-- <span class="tg-rule-val">YOU WILL JOIN PRINTCLUB3D</span> -->
+        </div>
+        <div class="tg-rule-row">
+          <span class="tg-rule-key">THE 2ND RULE OF 3D PRINTING: YOU WILL TALK ABOUT PRINTCLUB3D.</span>
+          <!-- <span class="tg-rule-val">YOU WILL TALK ABOUT PRINTCLUB3D</span> -->
+        </div>
+        <div class="tg-rule-row">
+          <span class="tg-rule-key">THE 3RD RULE OF 3D PRINTING: YOU DO NOT LEAVE IDEAS ON YOUR HARD DRIVE.</span>
+          <!-- <span class="tg-rule-val">YOU DO NOT LEAVE IDEAS ON YOUR HARD DRIVE.</span> -->
+        </div>
+      </div>
+
+      <div class="tg-hero-line-wrap">
+        <h1 class="tg-hero-h1">Just</h1>
+      </div>
+      <div class="tg-hero-line-wrap">
+        <h1 class="tg-hero-h1">Started.</h1>
+      </div>
+    </section>
+
+    <!-- MAIN SECTION -->
+    <main class="main-content" id="studio">
+
+      <!-- Hero Title & Subtext (Print Club Studio Intro) -->
+      <!-- <div class="hero-headlines tg-studio-intro">
+      <div class="studio-intro-badge">
+        <span class="live-dot-pulse"></span>
+        <span>THE 1ST RULE OF 3D PRINTING: YOU TALK ABOUT THE PRINT CLUB</span>
+      </div> -->
+      <!-- <p class="hero-subtext">
+        Industrial-grade prototyping, functional parts & community model vault. Drop any 3D model (.STL, .3MF, .OBJ) to
+        slice and quote.
+      </p>
+    </div> -->
+
+      <!-- MOBILE-ONLY: OPEN QUOTE STUDIO TOGGLE -->
+      <div class="mobile-studio-toggle-wrap">
+        <button class="mobile-open-studio-btn" id="mobileOpenStudioBtn" onclick="toggleMobileQuoteStudio()">
+          Open Quote Studio
+        </button>
+      </div>
+
+      <!-- STUDIO GRID: 3D PRINTBED + QUOTE CONFIGURATOR SIDE-BY-SIDE -->
+      <div class="studio-grid-exact" id="studioGridExact">
+
+        <!-- LEFT: 3D DIGITAL PRINTBED VIEWPORT -->
+        <div class="viewport-card-exact" id="slicerCardViewport">
+          <div class="viewport-toolbar">
+            <div class="vp-label">DIGITAL HEATED BED (256 x 256 mm)</div>
+            <div class="vp-btns">
+              <!-- Slicer manipulation tools: Move, Scale, Lay on Bed, Duplicate, Center, Delete at the very end -->
+              <button class="vp-btn active" id="toolMove" onclick="selectTransformTool('move')">Move</button>
+              <button class="vp-btn" id="toolScale" onclick="selectTransformTool('scale')">Scale</button>
+              <button class="vp-btn" id="toolLayFlat" onclick="activateSelectFaceMode()">Select Face to Lay on
+                Bed</button>
+              <button class="vp-btn" onclick="duplicateSelectedItem()">Duplicate</button>
+              <button class="vp-btn" onclick="centerModelOnBed()">Center</button>
+              <button class="vp-btn vp-btn-delete" onclick="deleteSelectedItem()">Delete</button>
+            </div>
+          </div>
+
+          <div id="canvas-container">
+            <!-- Floating interactive action bar for Scale tool with smooth slider -->
+            <div id="transformFloatingBar" class="transform-floating-bar" style="display:none;">
+              <!-- Scale Tool Subpanel: Smooth Slider (no discrete step buttons) -->
+              <div id="scaleControls" class="tool-subpanel" style="display:flex;">
+                <span class="tool-axis-label">Scale:</span>
+                <input type="range" class="scale-slider-track" id="scaleSlider" min="20" max="300" step="1" value="100"
+                  oninput="onScaleSliderChange(this.value)">
+                <span class="scale-percent-val" id="scaleSliderVal">100%</span>
+                <button class="scale-reset-btn" onclick="resetModelScale()" title="Reset to 100%">Reset</button>
+              </div>
+            </div>
+
+            <!-- Select Face to Lay on Bed helper tooltip banner -->
+            <div id="faceSelectBanner" class="face-select-banner" style="display:none;">
+              <span>Click any facet on the 3D model to lay that face flat on the build plate.</span>
+              <button class="nudge-btn" onclick="exitSelectFaceMode()">Cancel</button>
+            </div>
+
+            <!-- Empty Bed Watermark Prompt (Shown when bed is initially empty) -->
+            <div id="emptyBedNotice" class="empty-bed-watermark">
+              <div class="empty-icon-wrap">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                  </path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="empty-title">Build Plate is Empty</div>
+              <div class="empty-sub">Drop .STL, .3MF, .OBJ files here or click "+ Add 3D Models"</div>
+            </div>
+
+            <!-- Items list on plate overlay -->
+            <div id="plateItemsList" class="plate-items-overlay"></div>
+          </div>
+
+          <!-- Viewport Bottom Stats Overlay Bar -->
+          <div class="viewport-overlay-bottom">
+            <span>DIMENSIONS: <b id="statDimensions">--</b></span>
+            <span>PLATE TOTAL: <b id="statVolume">0.0 cm³ (0 items)</b></span>
+            <span>POSITION: <b id="statPosition">--</b></span>
+          </div>
+        </div>
+
+        <!-- RIGHT: QUOTE CONFIGURATOR CARD (Directly Beside 3D Viewer) -->
+        <div class="configurator-card-exact">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3 class="configurator-title" style="margin-bottom:0;">Quote Configurator</h3>
+            <span id="badgePlateCount" class="badge-count-pill">0 Models</span>
+          </div>
+
+          <!-- 3D File Dropzone (Accepts .STL, .3MF, .OBJ) -->
+          <div class="stl-dropzone-exact" onclick="document.getElementById('stlFileInput').click()">
+            <input type="file" id="stlFileInput" accept=".stl,.3mf,.obj,.step" multiple
+              onchange="handleFileUpload(this)">
+            <div class="dropzone-upload-symbol"></div>
+            <div class="dropzone-main-label" id="dropzoneMainLabel">+ Add 3D Models (.STL, .3MF, .OBJ)</div>
+            <div class="dropzone-file-name" id="dropzoneFileName" style="display: none;"></div>
+          </div>
+
+          <!-- Material Tags -->
+          <div class="section-subhead">Material tags</div>
+          <div class="material-pills-row">
+            <button class="mat-pill-exact active" data-mat="pla">PLA</button>
+            <button class="mat-pill-exact" data-mat="petg">PETG</button>
+            <button class="mat-pill-exact" data-mat="abs">ABS</button>
+            <button class="mat-pill-exact" data-mat="tpu">TPU</button>
+          </div>
+
+          <!-- Material Color Selection -->
+          <div class="color-selection-section">
+            <div class="color-header-row">
+              <div class="section-subhead" style="margin-bottom: 0;">Filament Color</div>
+              <div class="selected-color-name" id="selectedColorName">Matte Slate</div>
+            </div>
+            <div class="color-swatches-grid" id="colorSwatchesContainer">
+              <button class="color-swatch-btn active" data-color="#64748b" data-name="Matte Slate" title="Matte Slate"
+                style="--swatch-color: #64748b;"></button>
+              <button class="color-swatch-btn" data-color="#1e293b" data-name="Carbon Black" title="Carbon Black"
+                style="--swatch-color: #1e293b;"></button>
+              <button class="color-swatch-btn" data-color="#f8fafc" data-name="Frost White" title="Frost White"
+                style="--swatch-color: #f8fafc;"></button>
+              <button class="color-swatch-btn" data-color="#d95382" data-name="Soap Pink" title="Soap Pink"
+                style="--swatch-color: #d95382;"></button>
+              <button class="color-swatch-btn" data-color="#ef4444" data-name="Signal Red" title="Signal Red"
+                style="--swatch-color: #ef4444;"></button>
+              <button class="color-swatch-btn" data-color="#f97316" data-name="Lava Orange" title="Lava Orange"
+                style="--swatch-color: #f97316;"></button>
+              <button class="color-swatch-btn" data-color="#eab308" data-name="Industrial Yellow"
+                title="Industrial Yellow" style="--swatch-color: #eab308;"></button>
+              <button class="color-swatch-btn" data-color="#22c55e" data-name="Bambu Green" title="Bambu Green"
+                style="--swatch-color: #22c55e;"></button>
+              <button class="color-swatch-btn" data-color="#0284c7" data-name="Cobalt Blue" title="Cobalt Blue"
+                style="--swatch-color: #0284c7;"></button>
+              <button class="color-swatch-btn" data-color="#a855f7" data-name="Cyber Purple" title="Cyber Purple"
+                style="--swatch-color: #a855f7;"></button>
+            </div>
+          </div>
+
+          <!-- Infill Slider -->
+          <div class="infill-section">
+            <div class="infill-header-row">
+              <div class="section-subhead" style="margin-bottom: 0;">Infill</div>
+              <div style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--soap-pink);"
+                id="infillPercentNum">100%</div>
+            </div>
+            <input type="range" class="infill-slider-track" id="infillSlider" min="0" max="100" step="5" value="100">
+            <div class="infill-scale-labels">
+              <span>Low</span>
+              <span>Sparse</span>
+              <span>High</span>
+            </div>
+          </div>
+
+          <!-- ACTUAL MATERIAL REQUIRED (Bambu Lab Exact Calculation) -->
+          <div class="bambu-slicing-panel">
+            <div class="bambu-row">
+              <span>Actual Material Required:</span>
+              <b class="highlight-mass" id="actualMaterialMass">0.0 g</b>
+            </div>
+            <div class="bambu-row">
+              <span>Filament Spool Length:</span>
+              <b id="actualFilamentLength">0.00 m</b>
+            </div>
+            <div class="bambu-row">
+              <span>Print Duration:</span>
+              <b id="actualPrintTime">0h 00m</b>
+            </div>
+          </div>
+
+          <!-- Live Price & Order Button -->
+          <div class="pricing-checkout-block">
+            <div class="price-row-exact">
+              <span class="price-title">Live price</span>
+              <span class="price-num" id="livePriceDisplay">$0.00</span>
+            </div>
+
+            <button class="btn-order-exact" onclick="orderCurrentPrint()">
+              Order Print Now
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FEATURED VAULT / SHOP SECTION -->
+      <section class="shop-section" id="shop">
+        <div class="shop-header-row">
+          <div class="shop-title-col">
+            <div class="shop-eyebrow"><span class="shop-eyebrow-dollar">$</span> FEATURED_VAULT.V3</div>
+            <h2 class="shop-heading">Featured <span class="shop-heading-pink">Vault</span></h2>
+          </div>
+          <div class="shop-header-pills">
+            <span class="shop-pill-badge"><span class="shop-pill-dot"></span> 08 Models · Ready to Ship</span>
+          </div>
+        </div>
+
+        <div class="shop-grid" id="homepageShopGrid">
+          <div class="shop-card" onclick="window.location.href='product.html?id=universal-cable-holder'">
+            <div class="shop-card-media">
+              <img data-scroll data-scroll-speed="1" src="vault_images/cable_holder1.webp" alt="Universal Cable Holder">
+            </div>
+            <div class="shop-card-info">
+              <h3 class="shop-card-title">Universal Cable Holder</h3>
+              <div class="shop-card-bottom">
+                <span class="shop-card-price">$12</span>
+                <a href="product.html?id=universal-cable-holder" class="shop-buy-btn"
+                  onclick="event.stopPropagation()">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card" onclick="window.location.href='product.html?id=cat-light-switch-cover'">
+            <div class="shop-card-media">
+              <img data-scroll data-scroll-speed="1" src="vault_images/cat_switch1.webp" alt="Cat Light Switch Cover">
+            </div>
+            <div class="shop-card-info">
+              <h3 class="shop-card-title">Cat Light Switch Cover</h3>
+              <div class="shop-card-bottom">
+                <span class="shop-card-price">$16</span>
+                <a href="product.html?id=cat-light-switch-cover" class="shop-buy-btn"
+                  onclick="event.stopPropagation()">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card" onclick="window.location.href='product.html?id=desk-organizer-drawers'">
+            <div class="shop-card-media">
+              <img data-scroll data-scroll-speed="1" src="vault_images/pen_holder1.webp" alt="Desk Organizer & Drawers">
+            </div>
+            <div class="shop-card-info">
+              <h3 class="shop-card-title">Desk Organizer &amp; Drawers</h3>
+              <div class="shop-card-bottom">
+                <span class="shop-card-price">$35</span>
+                <a href="product.html?id=desk-organizer-drawers" class="shop-buy-btn"
+                  onclick="event.stopPropagation()">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card" onclick="window.location.href='product.html?id=zoro-silhouette-shadow-lamp'">
+            <div class="shop-card-media">
+              <img data-scroll data-scroll-speed="1" src="vault_images/zoro1.webp" alt="Zoro Silhouette Shadow Lamp">
+            </div>
+            <div class="shop-card-info">
+              <h3 class="shop-card-title">Zoro Silhouette Shadow Lamp</h3>
+              <div class="shop-card-bottom">
+                <span class="shop-card-price">$45</span>
+                <a href="product.html?id=zoro-silhouette-shadow-lamp" class="shop-buy-btn"
+                  onclick="event.stopPropagation()">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card" onclick="window.location.href='product.html?id=ghost-duo-luminary'">
+            <div class="shop-card-media">
+              <img data-scroll data-scroll-speed="1" src="vault_images/ghsot_mid.webp" alt="Ghost Duo Luminary Statues">
+            </div>
+            <div class="shop-card-info">
+              <h3 class="shop-card-title">Ghost Duo Luminary Statues</h3>
+              <div class="shop-card-bottom">
+                <span class="shop-card-price">$22</span>
+                <a href="product.html?id=ghost-duo-luminary" class="shop-buy-btn" onclick="event.stopPropagation()">Buy
+                  Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card" onclick="window.location.href='product.html?id=articulated-desk-cat'">
+            <div class="shop-card-media">
+              <img data-scroll data-scroll-speed="1" src="vault_images/cat1.webp" alt="Articulated Desk Cat">
+            </div>
+            <div class="shop-card-info">
+              <h3 class="shop-card-title">Articulated Desk Cat</h3>
+              <div class="shop-card-bottom">
+                <span class="shop-card-price">$18</span>
+                <a href="product.html?id=articulated-desk-cat" class="shop-buy-btn"
+                  onclick="event.stopPropagation()">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card" onclick="window.location.href='product.html?id=precision-bench-vise'">
+            <div class="shop-card-media">
+              <img data-scroll data-scroll-speed="1" src="vault_images/vise1.webp" alt="Precision Bench Vise">
+            </div>
+            <div class="shop-card-info">
+              <h3 class="shop-card-title">Precision Bench Vise</h3>
+              <div class="shop-card-bottom">
+                <span class="shop-card-price">$28</span>
+                <a href="product.html?id=precision-bench-vise" class="shop-buy-btn"
+                  onclick="event.stopPropagation()">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card" onclick="window.location.href='product.html?id=folding-device-stand'">
+            <div class="shop-card-media">
+              <img data-scroll data-scroll-speed="1" src="vault_images/stand1.webp" alt="Folding Device Stand">
+            </div>
+            <div class="shop-card-info">
+              <h3 class="shop-card-title">Folding Device Stand</h3>
+              <div class="shop-card-bottom">
+                <span class="shop-card-price">$19</span>
+                <a href="product.html?id=folding-device-stand" class="shop-buy-btn"
+                  onclick="event.stopPropagation()">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-footer-cta">
+          <a href="shop.html" class="shop-pill-badge shop-explore-pill">Explore All <span class="shop-explore-arrow">&rarr;</span></a>
+        </div>
+      </section>
+
+
+      <!-- HOW IT WORKS SECTION (Exact layout from reference with PrintClub glass style) -->
+      <section class="how-it-works-section" id="how-it-works">
+
+        <!-- Top Header Row -->
+        <div class="hiw-header-row" data-scroll data-scroll-speed="1.5">
+          <div class="hiw-title-group">
+            <span class="hiw-eyebrow">HOW IT WORKS</span>
+            <h2 class="hiw-main-heading">From idea to their desk, <span class="hiw-subheading-part">in six steps.</span>
+            </h2>
+          </div>
+          <div class="hiw-header-side">
+            <p class="hiw-side-lead">One platform to create with, from your first CAD/mesh file to final Bambu Lab
+              delivery.</p>
+            <p class="hiw-side-hint">Tap a step to see what happens.</p>
+          </div>
+        </div>
+
+        <!-- Step Stepper Bar (6 steps with underline active indicator) -->
+        <div class="hiw-steps-nav" id="hiwStepsNav" data-scroll data-scroll-speed="1.5">
+          <button class="hiw-step-tab active" data-step="1" onclick="switchHiwStep(1)">
+            <span class="hiw-step-num">01</span>
+            <span class="hiw-step-name">Pick</span>
+            <span class="hiw-step-actor">You</span>
+          </button>
+          <button class="hiw-step-tab" data-step="2" onclick="switchHiwStep(2)">
+            <span class="hiw-step-num">02</span>
+            <span class="hiw-step-name">Request a quote</span>
+            <span class="hiw-step-actor">You</span>
+          </button>
+          <button class="hiw-step-tab" data-step="3" onclick="switchHiwStep(3)">
+            <span class="hiw-step-num">03</span>
+            <span class="hiw-step-name">Quote & mockup</span>
+            <span class="hiw-step-actor">PrintClub</span>
+          </button>
+          <button class="hiw-step-tab" data-step="4" onclick="switchHiwStep(4)">
+            <span class="hiw-step-num">04</span>
+            <span class="hiw-step-name">Approve</span>
+            <span class="hiw-step-actor">You</span>
+          </button>
+          <button class="hiw-step-tab" data-step="5" onclick="switchHiwStep(5)">
+            <span class="hiw-step-num">05</span>
+            <span class="hiw-step-name">Produce</span>
+            <span class="hiw-step-actor">PrintClub</span>
+          </button>
+          <button class="hiw-step-tab" data-step="6" onclick="switchHiwStep(6)">
+            <span class="hiw-step-num">06</span>
+            <span class="hiw-step-name">Deliver</span>
+            <span class="hiw-step-actor">PrintClub</span>
+          </button>
+        </div>
+
+        <!-- Two Glass Panels for Step Content -->
+        <div class="hiw-panels-grid">
+          <!-- Left Glass Card: Title & Description -->
+          <div class="hiw-card hiw-card-left" id="hiwCardLeft">
+            <div class="hiw-card-tag" id="hiwStepBadge">Step 1 · You</div>
+            <h3 class="hiw-card-title" id="hiwStepTitle">Pick what you want</h3>
+            <p class="hiw-card-desc" id="hiwStepDesc">Browse the community model vault and add parts to your print bed,
+              drop your own custom CAD/mesh file, or ask for something designed from scratch.</p>
+          </div>
+
+          <!-- Right Glass Card: Bullet Points with Square Markers -->
+          <div class="hiw-card hiw-card-right" id="hiwCardRight">
+            <ul class="hiw-bullet-list" id="hiwBulletList">
+              <li>
+                <span class="hiw-square-bullet"></span>
+                <span class="hiw-bullet-text">Six industrial engineering filaments to start from (PLA, PETG, ABS, Resin,
+                  PA-CF)</span>
+              </li>
+              <li>
+                <span class="hiw-square-bullet"></span>
+                <span class="hiw-bullet-text">Arrange multiple files onto one Bambu Lab PEI build plate
+                  simultaneously</span>
+              </li>
+              <li>
+                <span class="hiw-square-bullet"></span>
+                <span class="hiw-bullet-text">Not sure? Describe your physical use-case and our print engineers will
+                  advise</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SERVICES & CAPABILITIES SECTION (Interactive Image Front + Hover Specs Reveal) -->
+      <section class="glass-section services-section-aesthetic" id="services">
+        <div class="glass-section-header">
+          <div>
+            <span class="section-tag-mono" data-scroll data-scroll-speed="1.5"><span class="terminal-prompt">$</span>
+              PRODUCTION_CAPABILITIES.v3</span>
+            <h2 class="glass-section-title" data-scroll data-scroll-speed="1.5">Industrial Prototyping & <span
+                class="highlight-pink">Print Farm
+                Services</span></h2>
+          </div>
+          <div class="services-farm-metrics">
+            <div class="metric-pill" data-scroll data-scroll-speed="1.5"><span class="pulse-dot"></span> <b>20x</b>
+              High-Speed Bambu Cells</div>
+            <div class="metric-pill" data-scroll data-scroll-speed="1.5"><b>±0.05mm</b> Industrial Tolerances</div>
+          </div>
+        </div>
+
+        <div class="services-cards-grid-interactive">
+          <!-- Service Card 1 -->
+          <div class="service-glass-card" data-scroll data-scroll-speed="1.5">
+            <div class="service-card-top">
+              <span class="service-badge-pill">01 / 3D PRINTING</span>
+              <span class="service-stat-mini">PLA · PETG · ABS · TPU</span>
+            </div>
+            <h3 class="service-drawer-title">Custom 3D Printed Parts</h3>
+            <p class="service-drawer-desc">Already have a 3D design? Upload your .STL, .3MF, or .OBJ file in our
+              Instant Quote Studio and we will precision-print and deliver it.</p>
+            <div class="service-drawer-specs">
+              <div class="drawer-spec-row"><span>Build Volume:</span><b>256 × 256 × 256 mm</b></div>
+              <div class="drawer-spec-row"><span>Materials:</span><b>PLA, PETG, ABS, TPU</b></div>
+              <div class="drawer-spec-row"><span>Tolerances:</span><b>±0.05 mm</b></div>
+            </div>
+          </div>
+
+          <!-- Service Card 2 -->
+          <div class="service-glass-card" data-scroll data-scroll-speed="1.5">
+            <div class="service-card-top">
+              <span class="service-badge-pill">02 / 3D DESIGN</span>
+              <span class="service-stat-mini">STEP · STL</span>
+            </div>
+            <h3 class="service-drawer-title">3D Model Design &amp; CAD</h3>
+            <p class="service-drawer-desc">Don't have a 3D file? Share your idea, sketch, or dimensions and we will
+              design a clean, print-ready 3D model for you from scratch.</p>
+            <div class="service-drawer-specs">
+              <div class="drawer-spec-row"><span>Deliverables:</span><b>STL, 3MF, STEP</b></div>
+              <div class="drawer-spec-row"><span>Use Cases:</span><b>Parts, Enclosures, Gifts</b></div>
+              <div class="drawer-spec-row"><span>Revisions:</span><b>Print-Ready Check</b></div>
+            </div>
+          </div>
+
+          <!-- Service Card 3 -->
+          <div class="service-glass-card" data-scroll data-scroll-speed="1.5">
+            <div class="service-card-top">
+              <span class="service-badge-pill">03 / FULL PROJECTS</span>
+              <span class="service-stat-mini">END-TO-END</span>
+            </div>
+            <h3 class="service-drawer-title">Custom Projects (Electronics + 3D)</h3>
+            <p class="service-drawer-desc">Building a college project, robotics prototype, or smart gadget? We help
+              you build the complete setup combining electronics with custom 3D printed parts.</p>
+            <div class="service-drawer-specs">
+              <div class="drawer-spec-row"><span>Integration:</span><b>Arduino, ESP32, Sensors</b></div>
+              <div class="drawer-spec-row"><span>Hardware:</span><b>Custom 3D Enclosures</b></div>
+              <div class="drawer-spec-row"><span>Support:</span><b>College &amp; Hobby Projects</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. ABOUT SECTION & FOOTER (Two Good Co Editorial Layout in PrintClub Dark/Neon Aesthetic) -->
+    <section class="about-monolith-bar tg-footer-section" id="about">
+      <div class="monolith-bar-container tg-footer-container">
+
+        <!-- Top Newsletter / CTA Row -->
+        <div class="tg-newsletter-block">
+          <h2 class="tg-newsletter-title">JOIN US FOR 3D PRINTING</h2>
+          <p class="tg-newsletter-sub">
+            We believe in people, until they believe in themselves again.
+          </p>
+          <form class="tg-newsletter-form"
+            onsubmit="event.preventDefault(); showToast('Subscribed to PrintClub Vault drops!');">
+            <input type="email" class="tg-newsletter-input" placeholder="Enter your email address for the Club"
+              required>
+            <button type="submit" class="tg-newsletter-submit" aria-label="Submit Email">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- 4-Column Navigation Grid -->
+        <div class="tg-footer-links-grid">
+          <!-- Col 1: SHOP / VAULT -->
+          <div class="tg-footer-col">
+            <h4 class="tg-footer-col-title">SHOP</h4>
+            <ul class="tg-footer-links-list">
+              <li><a href="#vault">Community Vault</a></li>
+              <li><a href="#studio">Instant Slicer</a></li>
+              <li><a href="#vault">Functional Gear</a></li>
+              <li><a href="#vault">Desk Organizers</a></li>
+              <li><a href="#vault">Shadow Lamps</a></li>
+              <li><a href="wishlist.html">Saved Wishlist</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 2: INITIATIVES / LABS -->
+          <div class="tg-footer-col">
+            <h4 class="tg-footer-col-title">INITIATIVES</h4>
+            <ul class="tg-footer-links-list">
+              <li><a href="#services">Rapid Farm Prototyping</a></li>
+              <li><a href="#services">Sub-35 Micron SLA</a></li>
+              <li><a href="#services">PA-CF Engineering</a></li>
+              <li><a href="#how-it-works">6-Step Workflow</a></li>
+              <li><a href="#how-it-works">Bambu Lab Automation</a></li>
+              <li><a href="orders.html">Production Tracker</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: ABOUT -->
+          <div class="tg-footer-col">
+            <h4 class="tg-footer-col-title">ABOUT</h4>
+            <ul class="tg-footer-links-list">
+              <li><a href="#about">Our Story</a></li>
+              <li><a href="#about">The 3 Rules</a></li>
+              <li><a href="#about">Zero Friction Ethos</a></li>
+              <li><a href="#about">Gantry Calibration</a></li>
+              <li><a href="#about">Facility Specs</a></li>
+              <li><a href="#about">Careers</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: CONNECT -->
+          <div class="tg-footer-col">
+            <h4 class="tg-footer-col-title">CONNECT</h4>
+            <ul class="tg-footer-links-list">
+              <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://discord.com" target="_blank" rel="noopener">Discord Club</a></li>
+              <li><a href="mailto:support@theprintclub3d.com">support@theprintclub3d.com</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright / Monotonous End Bar -->
+        <div class="monolith-footer-credit">
+          <span>© 2026 THEPRINTCLUB3D — INDUSTRIAL RAPID PROTOTYPING & ADDITIVE MANUFACTURING. ALL CAD MODELS PROPERTY
+            OF THEIR RESPECTIVE CREATORS.</span>
+          <span class="monolith-uptime">NETWORK UPTIME: 99.98%</span>
+        </div>
+
+      </div>
+    </section>
+  </div>
+  <!-- /#main -->
+
+  <!-- SIDEBAR NAVIGATION DRAWER (Exact Match to Uploaded Image) -->
+  <div class="sidebar-drawer-overlay" id="sidebarDrawerOverlay" onclick="toggleSidebarMenu(false)"></div>
+  <aside class="sidebar-drawer-panel" id="sidebarDrawerPanel">
+    <div class="sidebar-top-bar">
+      <div class="sidebar-brand-lockup">
+        <span class="sidebar-brand-3d">3D</span>
+        <span class="sidebar-heading-text">NAVIGATION</span>
+      </div>
+      <button class="sidebar-close-btn" onclick="toggleSidebarMenu(false)" title="Close Sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sidebar-bullseye-divider">
+      <div class="sidebar-bullseye-ring">
+        <div class="sidebar-bullseye-dot"></div>
+      </div>
+    </div>
+
+    <!-- Navigation links with exact icons matching reference -->
+    <nav class="sidebar-nav-links">
+      <a href="#studio" class="sidebar-nav-item" onclick="toggleSidebarMenu(false)">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <span class="sidebar-item-label">HOME</span>
+      </a>
+
+      <a href="#vault" class="sidebar-nav-item" onclick="toggleSidebarMenu(false)">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3h18v18H3z"></path>
+            <path d="M3 9h18"></path>
+            <path d="M9 21V9"></path>
+          </svg>
+        </div>
+        <span class="sidebar-item-label">SHOP ALL</span>
+      </a>
+
+      <a href="#studio" class="sidebar-nav-item" onclick="toggleSidebarMenu(false)">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+            </path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <span class="sidebar-item-label">CUSTOM 3D PRINT</span>
+      </a>
+
+      <a href="wishlist.html" class="sidebar-nav-item">
+        <div class="sidebar-item-icon wishlist-heart-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </div>
+        <span class="sidebar-item-label">WISHLIST</span>
+      </a>
+
+      <a href="cart.html" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <span class="sidebar-item-label">CART</span>
+        <span class="sidebar-item-counter" id="sidebarCartCount">0</span>
+      </a>
+
+      <a href="orders.html" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <span class="sidebar-item-label">MY ORDERS</span>
+      </a>
+
+      <a href="#services" class="sidebar-nav-item" onclick="toggleSidebarMenu(false)">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <span class="sidebar-item-label">SERVICES</span>
+      </a>
+
+      <a href="#about" class="sidebar-nav-item" onclick="toggleSidebarMenu(false)">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </div>
+        <span class="sidebar-item-label">ABOUT CLUB</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Bottom Pill: SIGN IN -->
+    <div class="sidebar-bottom-action">
+      <button class="sidebar-sign-in-btn" onclick="openSignInModal()">SIGN IN</button>
+    </div>
+  </aside>
+
+  <!-- SIGN IN MODAL -->
+  <div class="modal-backdrop" id="signInModalBackdrop" onclick="closeSignInModal()">
+    <div class="glass-inner-card auth-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeSignInModal()">✕</button>
+      <div class="soap-emblem" style="display:inline-block; margin-bottom:12px;">SOAP</div>
+      <h3 class="auth-modal-title">Sign In to PrintClub</h3>
+      <p class="auth-modal-sub">Access your saved CAD configurations, order tracker & slicing history.</p>
+      <input type="email" class="auth-text-input" placeholder="name@domain.com" id="authEmailInput">
+      <input type="password" class="auth-text-input" placeholder="Password" id="authPassInput">
+      <button class="btn-order-exact" style="margin-top:14px;" onclick="simulateSignIn()">Continue to Farm</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-msg">Added to queue</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

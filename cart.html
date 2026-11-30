@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - theprintclub3D</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+</head>
+<body>
+
+  <!-- Cinematic Background -->
+  <div class="cinema-background"></div>
+
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <a href="index.html" class="brand-section">
+      <div class="soap-emblem">SOAP</div>
+      <div class="brand-title"><span class="brand-the">the</span><span class="brand-print">print</span><span class="brand-club">club</span><span class="brand-3d">3D</span></div>
+    </a>
+
+    <ul class="nav-menu">
+      <li><a href="index.html#studio">Instant Quote Studio</a></li>
+      <li><a href="index.html#vault">Model Vault</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#how-it-works">How It Works</a></li>
+      <li><a href="index.html#about">About</a></li>
+    </ul>
+
+    <!-- Quick action icons: Cart & Drawer Burger (Wishlist, Orders, Profile commented out for now) -->
+    <div class="nav-action-icons">
+      <!-- 1. Wishlist
+      <a href="wishlist.html" class="nav-icon-btn" title="Wishlist">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span class="nav-icon-badge" id="navWishlistBadge">3</span>
+      </a>
+      -->
+
+      <!-- 2. Cart / Bag -->
+      <a href="cart.html" class="nav-icon-btn active" title="Shopping Cart" style="color:var(--soap-pink);">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="nav-icon-badge" id="navCartBadge">0</span>
+      </a>
+
+      <!-- 3. Orders / Receipt
+      <a href="orders.html" class="nav-icon-btn" title="My Orders">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+      </a>
+      -->
+
+      <!-- 4. Profile / User
+      <button class="nav-icon-btn" title="Profile / Sign In" onclick="openSignInModal()">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+      -->
+
+      <!-- 5. Hamburger Menu for Sidebar -->
+      <button class="nav-icon-btn burger-menu-btn" title="Open Navigation Menu" onclick="toggleSidebarMenu(true)">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Cart Page Content -->
+  <main class="page-container-exact">
+    <div class="page-title-row">
+      <div>
+        <span class="section-tag-mono"><span class="terminal-prompt">$</span> QUEUE_DISPATCHER // BAMBU_P1S</span>
+        <h1 class="page-main-heading">Print Production <span class="highlight-pink">Cart</span></h1>
+      </div>
+      <button class="glass-btn-secondary" onclick="clearCart()">Clear Queue</button>
+    </div>
+
+    <div class="cart-layout-grid">
+      <!-- Cart Items List -->
+      <div class="glass-inner-card cart-items-card" id="cartItemsContainer">
+        <div id="cartItemsList" class="cart-items-list">
+          <!-- Item 1 -->
+        </div>
+
+        <div class="empty-cart-state" id="emptyCartView" style="display:flex;">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <p class="empty-title-text">Your production queue is empty</p>
+          <p class="empty-sub-text">Slice a 3D model in the Instant Studio or add parts from our Model Vault.</p>
+          <a href="index.html#studio" class="btn-order-exact" style="max-width:200px; text-decoration:none; text-align:center; margin-top:14px;">Open 3D Studio</a>
+        </div>
+      </div>
+
+      <!-- Order Summary Card -->
+      <div class="glass-inner-card cart-summary-card">
+        <h3 class="summary-card-title">Queue Summary</h3>
+        <div class="summary-row">
+          <span>Total Sliced Items</span>
+          <b id="summaryCount">1 Part</b>
+        </div>
+        <div class="summary-row">
+          <span>Actual Filament Mass</span>
+          <b id="summaryMass" class="highlight-mass">129.7 g</b>
+        </div>
+        <div class="summary-row">
+          <span>Print Duration (P1S)</span>
+          <b id="summaryDuration">3h 48m</b>
+        </div>
+        <div class="summary-row">
+          <span>Vacuum Sealed Desiccant</span>
+          <b style="color:#4ade80;">Included Free</b>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row total-row">
+          <span>Total Live Price</span>
+          <span class="total-price-large" id="summaryTotal">$32.50</span>
+        </div>
+        <button class="btn-order-exact" style="margin-top:20px;" onclick="checkoutOrder()">Dispatch Order to Print Farm</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast-msg">Cart updated</div>
+
+  <script>
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem('printclub_cart') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('printclub_cart', JSON.stringify(cart));
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const list = document.getElementById('cartItemsList');
+      const emptyView = document.getElementById('emptyCartView');
+      const badge = document.getElementById('navCartBadge');
+
+      if (!list) return;
+
+      if (cart.length === 0) {
+        list.innerHTML = '';
+        if (emptyView) emptyView.style.display = 'flex';
+        document.getElementById('summaryCount').textContent = '0 Parts';
+        document.getElementById('summaryMass').textContent = '0.0 g';
+        document.getElementById('summaryDuration').textContent = '0h 0m';
+        document.getElementById('summaryTotal').textContent = '$0.00';
+        if (badge) badge.textContent = '0';
+        return;
+      }
+
+      if (emptyView) emptyView.style.display = 'none';
+      let total = 0;
+
+      list.innerHTML = cart.map(function (item, idx) {
+        const price = Number(item.price || 0);
+        const qty = Number(item.qty || 1);
+        total += price * qty;
+        return (
+          '<div class="cart-item-row-card">' +
+            '<div class="cart-item-thumb">' +
+              '<img src="' + (item.image || '') + '" alt="' + (item.title || 'Product') + '">' +
+            '</div>' +
+            '<div class="cart-item-details">' +
+              '<div class="cart-item-title">' + (item.title || '3D Printed Item') + '</div>' +
+              '<div class="cart-item-meta">' +
+                '<span>Variant: <b>' + (item.variant || 'Standard') + '</b></span>' +
+                '<span>Qty: <b>' + qty + '</b></span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cart-item-actions">' +
+              '<span class="cart-item-price">$' + (price * qty).toFixed(2) + '</span>' +
+              '<button class="btn-remove-item" onclick="removeCartIndex(' + idx + ')">Remove</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      document.getElementById('summaryCount').textContent = cart.length + (cart.length === 1 ? ' Part' : ' Parts');
+      document.getElementById('summaryMass').textContent = '--';
+      document.getElementById('summaryDuration').textContent = 'Ready';
+      document.getElementById('summaryTotal').textContent = '$' + total.toFixed(2);
+      if (badge) badge.textContent = String(cart.length);
+    }
+
+    function removeCartIndex(idx) {
+      const cart = getCart();
+      cart.splice(idx, 1);
+      saveCart(cart);
+      renderCart();
+      showToast('Item removed from cart');
+    }
+
+    function clearCart() {
+      saveCart([]);
+      renderCart();
+      showToast('Queue cleared');
+    }
+
+    renderCart();
+
+    function checkoutOrder() {
+      showToast('Routing sliced G-code to Bambu Lab print farm...');
+      setTimeout(() => {
+        window.location.href = 'orders.html';
+      }, 900);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 3000);
+    }
+
+    function toggleSidebarMenu(show) {
+      const panel = document.getElementById('sidebarDrawerPanel');
+      const overlay = document.getElementById('sidebarDrawerOverlay');
+      if (!panel || !overlay) return;
+      if (show) {
+        panel.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      } else {
+        panel.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+    function openSignInModal() {
+      toggleSidebarMenu(false);
+      const modal = document.getElementById('signInModalBackdrop');
+      if (modal) modal.classList.add('active');
+    }
+    function closeSignInModal() {
+      const modal = document.getElementById('signInModalBackdrop');
+      if (modal) modal.classList.remove('active');
+    }
+    function simulateSignIn() {
+      const email = document.getElementById('authEmailInput')?.value;
+      if (!email) { showToast('Please enter your email'); return; }
+      showToast('Signed in as ' + email);
+      closeSignInModal();
+    }
+  </script>
+
+  <!-- SIDEBAR NAVIGATION DRAWER -->
+  <div class="sidebar-drawer-overlay" id="sidebarDrawerOverlay" onclick="toggleSidebarMenu(false)"></div>
+  <aside class="sidebar-drawer-panel" id="sidebarDrawerPanel">
+    <div class="sidebar-top-bar">
+      <div class="sidebar-brand-lockup">
+        <span class="sidebar-brand-3d">3D</span>
+        <span class="sidebar-heading-text">NAVIGATION</span>
+      </div>
+      <button class="sidebar-close-btn" onclick="toggleSidebarMenu(false)" title="Close Sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sidebar-bullseye-divider">
+      <div class="sidebar-bullseye-ring">
+        <div class="sidebar-bullseye-dot"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav-links">
+      <a href="index.html#studio" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </div>
+        <span class="sidebar-item-label">HOME</span>
+      </a>
+
+      <a href="index.html#vault" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"></path><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+        </div>
+        <span class="sidebar-item-label">SHOP ALL</span>
+      </a>
+
+      <a href="index.html#studio" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        </div>
+        <span class="sidebar-item-label">CUSTOM 3D PRINT</span>
+      </a>
+
+      <a href="wishlist.html" class="sidebar-nav-item">
+        <div class="sidebar-item-icon wishlist-heart-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </div>
+        <span class="sidebar-item-label">WISHLIST</span>
+      </a>
+
+      <a href="cart.html" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        </div>
+        <span class="sidebar-item-label">CART</span>
+        <span class="sidebar-item-counter" id="sidebarCartCount">1</span>
+      </a>
+
+      <a href="orders.html" class="sidebar-nav-item">
+        <div class="sidebar-item-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        </div>
+        <span class="sidebar-item-label">MY ORDERS</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom-action">
+      <button class="sidebar-sign-in-btn" onclick="openSignInModal()">SIGN IN</button>
+    </div>
+  </aside>
+
+  <!-- SIGN IN MODAL -->
+  <div class="modal-backdrop" id="signInModalBackdrop" onclick="closeSignInModal()">
+    <div class="glass-inner-card auth-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeSignInModal()">✕</button>
+      <div class="soap-emblem" style="display:inline-block; margin-bottom:12px;">SOAP</div>
+      <h3 class="auth-modal-title">Sign In to PrintClub</h3>
+      <p class="auth-modal-sub">Access your saved CAD configurations, order tracker & slicing history.</p>
+      <input type="email" class="auth-text-input" placeholder="name@domain.com" id="authEmailInput">
+      <input type="password" class="auth-text-input" placeholder="Password" id="authPassInput">
+      <button class="btn-order-exact" style="margin-top:14px;" onclick="simulateSignIn()">Continue to Farm</button>
+    </div>
+  </div>
+</body>
+</html>

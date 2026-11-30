@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All Products — theprintclub3D</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+</head>
+
+<body class="shop-page-body">
+  <div class="cinema-background"></div>
+
+  <header class="site-header">
+    <a href="index.html" class="brand-section">
+      <div class="soap-emblem">SOAP</div>
+      <div class="brand-title"><span class="brand-the">the</span><span class="brand-print">print</span><span
+          class="brand-club">club</span><span class="brand-3d">3D</span></div>
+    </a>
+
+    <ul class="nav-menu">
+      <li><a href="index.html#studio">Instant Quote Studio</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#how-it-works">How It Works</a></li>
+      <li><a href="index.html#about">About</a></li>
+    </ul>
+
+    <div class="nav-action-icons">
+      <!-- Wishlist, Orders, Profile commented out for now -->
+      <a href="cart.html" class="nav-icon-btn" title="Shopping Cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="nav-icon-badge" id="shopCartBadge">0</span>
+      </a>
+      <button class="nav-icon-btn burger-menu-btn" title="Open Navigation Menu" onclick="window.location.href='index.html'">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shop-catalog-main">
+    <div class="shop-catalog-top">
+      <a href="index.html#shop" class="shop-back-link">&larr; Back to Home</a>
+      <div class="shop-header-row">
+        <div class="shop-title-wrap">
+          <h1 class="shop-heading shop-catalog-title">All Products</h1>
+          <p class="shop-subheading" id="shopProductCount">10 Precision-Printed Models</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-grid" id="catalogShopGrid"></div>
+  </main>
+
+  <script src="products-data.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById('catalogShopGrid');
+      const countEl = document.getElementById('shopProductCount');
+      const products = window.PRINTCLUB_PRODUCTS || [];
+
+      if (countEl) {
+        countEl.textContent = products.length + ' Precision-Printed Models';
+      }
+
+      if (grid) {
+        grid.innerHTML = products.map(function (p) {
+          const img1 = p.images[0] || '';
+          const url = 'product.html?id=' + encodeURIComponent(p.id);
+          return (
+            '<div class="shop-card" onclick="window.location.href=\'' + url + '\'">' +
+              '<div class="shop-card-media">' +
+                '<img src="' + img1 + '" alt="' + p.title + '">' +
+              '</div>' +
+              '<div class="shop-card-info">' +
+                '<h3 class="shop-card-title">' + p.title + '</h3>' +
+                '<div class="shop-card-bottom">' +
+                  '<span class="shop-card-price">$' + p.price + '</span>' +
+                  '<a href="' + url + '" class="shop-buy-btn" onclick="event.stopPropagation()">Buy Now</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      try {
+        const cart = JSON.parse(localStorage.getItem('printclub_cart') || '[]');
+        const badge = document.getElementById('shopCartBadge');
+        if (badge) badge.textContent = cart.length;
+      } catch (e) {}
+    })();
+  </script>
+</body>
+
+</html>

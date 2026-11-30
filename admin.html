@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Vault Uploader — theprintclub3D</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-wrap {
+      max-width: 720px;
+      margin: 48px auto 80px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    .admin-card {
+      background: rgba(22, 28, 38, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px) saturate(180%);
+      -webkit-backdrop-filter: blur(10px) saturate(180%);
+      border-radius: var(--card-radius, 14px);
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .admin-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .admin-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    .admin-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .admin-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .admin-field input,
+    .admin-field textarea {
+      background: rgba(10, 13, 19, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: #ffffff;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .admin-field input:focus,
+    .admin-field textarea:focus {
+      border-color: var(--soap-pink, #d95382);
+    }
+
+    .admin-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .admin-btn {
+      min-height: 46px;
+      border-radius: 8px;
+      border: none;
+      background: var(--soap-pink, #d95382);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(217, 83, 130, 0.35);
+    }
+
+    .admin-btn-outline {
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 16px;
+    }
+
+    .admin-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: rgba(10, 13, 19, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+    }
+
+    .admin-list-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-list-left img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .admin-msg {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      font-size: 13px;
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .admin-row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cinema-background"></div>
+
+  <header class="site-header">
+    <a href="index.html" class="brand-section">
+      <div class="soap-emblem">SOAP</div>
+      <div class="brand-title"><span class="brand-the">the</span><span class="brand-print">print</span><span
+          class="brand-club">club</span><span class="brand-3d">3D</span></div>
+    </a>
+    <a href="shop.html" class="shop-pill-badge shop-explore-pill">View Shop &rarr;</a>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- PIN LOCK -->
+    <div class="admin-card" id="adminLockCard">
+      <h1 class="admin-title">Admin Vault Access</h1>
+      <p class="admin-sub">Enter your admin PIN to upload new 3D models to the Vault.</p>
+      <div class="admin-field">
+        <label for="adminPinInput">Admin PIN</label>
+        <input type="password" id="adminPinInput" placeholder="Enter PIN (default: printclub3d)">
+      </div>
+      <button class="admin-btn" onclick="unlockAdmin()">Unlock Uploader</button>
+    </div>
+
+    <!-- UPLOADER -->
+    <div class="admin-card" id="adminUploadCard" style="display:none;">
+      <h1 class="admin-title">Upload New Model to Vault</h1>
+      <p class="admin-sub">Select an image, add title, price & description. It appears in Shop & Product pages immediately.</p>
+
+      <div class="admin-field">
+        <label for="mImage">Model Image</label>
+        <input type="file" id="mImage" accept="image/*" required>
+      </div>
+
+      <div class="admin-row-2">
+        <div class="admin-field">
+          <label for="mTitle">Model Title</label>
+          <input type="text" id="mTitle" placeholder="e.g. Modular Headphone Stand" required>
+        </div>
+        <div class="admin-field">
+          <label for="mPrice">Price ($)</label>
+          <input type="number" id="mPrice" placeholder="25" min="1" required>
+        </div>
+      </div>
+
+      <div class="admin-field">
+        <label for="mSubtitle">Short Subtitle</label>
+        <input type="text" id="mSubtitle" placeholder="e.g. Matte PETG · Desk Mount">
+      </div>
+
+      <div class="admin-field">
+        <label for="mDesc">Description</label>
+        <textarea id="mDesc" rows="3" placeholder="Describe material, print quality, dimensions..."></textarea>
+      </div>
+
+      <button class="admin-btn" onclick="uploadModel()">Add Model to Vault</button>
+      <div class="admin-msg" id="adminMsg"></div>
+
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; margin-top: 6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <strong style="color:#fff; font-size:14px;">Your Uploaded Models</strong>
+          <button class="admin-btn-outline" onclick="clearCustomModels()">Clear All Uploaded</button>
+        </div>
+        <div id="adminCustomList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="products-data.js"></script>
+  <script>
+    const ADMIN_PIN = 'printclub3d';
+
+    function unlockAdmin() {
+      const val = document.getElementById('adminPinInput').value.trim();
+      if (val === ADMIN_PIN) {
+        document.getElementById('adminLockCard').style.display = 'none';
+        document.getElementById('adminUploadCard').style.display = 'flex';
+        renderCustomList();
+      } else {
+        alert('Incorrect PIN');
+      }
+    }
+
+    function getCustom() {
+      try { return JSON.parse(localStorage.getItem('printclub_custom_products') || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function saveCustom(arr) {
+      localStorage.setItem('printclub_custom_products', JSON.stringify(arr));
+    }
+
+    function uploadModel() {
+      const fileInput = document.getElementById('mImage');
+      const title = document.getElementById('mTitle').value.trim();
+      const price = Number(document.getElementById('mPrice').value);
+      const subtitle = document.getElementById('mSubtitle').value.trim() || '3D Printed · Studio Edition';
+      const desc = document.getElementById('mDesc').value.trim() || 'Precision 3D printed model from theprintclub3D.';
+
+      if (!fileInput.files || !fileInput.files[0]) return alert('Please select an image file.');
+      if (!title || !price) return alert('Please enter title and price.');
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4);
+        const newProduct = {
+          id: id,
+          title: title,
+          subtitle: subtitle,
+          price: price,
+          images: [e.target.result],
+          description: desc,
+          specs: { Material: 'PLA+ / PETG', Quality: '0.16mm Fine', Finish: 'Matte' },
+          variants: ['Matte Black', 'Arctic White', 'Soap Pink']
+        };
+        const arr = getCustom();
+        arr.unshift(newProduct);
+        saveCustom(arr);
+
+        const msg = document.getElementById('adminMsg');
+        msg.textContent = 'Added "' + title + '" to Vault! Open Shop or Product page to view.';
+        msg.style.display = 'block';
+
+        document.getElementById('mTitle').value = '';
+        document.getElementById('mPrice').value = '';
+        document.getElementById('mSubtitle').value = '';
+        document.getElementById('mDesc').value = '';
+        fileInput.value = '';
+        renderCustomList();
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    }
+
+    function deleteCustom(idx) {
+      const arr = getCustom();
+      arr.splice(idx, 1);
+      saveCustom(arr);
+      renderCustomList();
+    }
+
+    function clearCustomModels() {
+      saveCustom([]);
+      renderCustomList();
+    }
+
+    function renderCustomList() {
+      const list = document.getElementById('adminCustomList');
+      const arr = getCustom();
+      if (arr.length === 0) {
+        list.innerHTML = '<div style="color:#94a3b8; font-size:13px;">No custom models uploaded yet.</div>';
+        return;
+      }
+      list.innerHTML = arr.map(function (p, i) {
+        return '<div class="admin-list-item">' +
+          '<div class="admin-list-left">' +
+            '<img src="' + p.images[0] + '" alt="">' +
+            '<div><div style="color:#fff; font-weight:600; font-size:13px;">' + p.title + '</div><div style="color:#94a3b8; font-size:12px;">$' + p.price + '</div></div>' +
+          '</div>' +
+          '<button class="admin-btn-outline" onclick="deleteCustom(' + i + ')">Delete</button>' +
+        '</div>';
+      }).join('');
+    }
+  </script>
+</body>
+
+</html>
